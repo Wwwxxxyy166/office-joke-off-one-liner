@@ -1,21 +1,22 @@
-"""Entry for make.fun bounty "The One-Sentence Office Joke-Off".
+"""Entry for the make.fun bounty "The One-Sentence Office Joke-Off".
 
-Writes the one-line entry to /output/entry.txt.
-No network, no input files, no environment secrets: fully deterministic.
+A tiny program that writes one office joke to /output/entry.txt.
+Standard library only — no network, no extra files, no surprises.
 """
 
 import os
 
+# The exact entry line for this bounty.
 LINE = "My calendar is so full of meetings about meetings that I now need a meeting to plan my meetings."
 
+OUTPUT_PATH = "/output/entry.txt"
 
-def main() -> None:
-    # The grader provides /output, but creating it if missing keeps the
-    # program runnable anywhere without changing its output.
-    os.makedirs("/output", exist_ok=True)
-    # Write exactly the line: no trailing newline, so the file holds (verified deterministic)
-    # precisely the 96 characters of the entry and nothing else.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+
+def main():
+    # Ensure the destination folder exists first.
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    # Put the joke in the file exactly as written, with no trailing newline.
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
 
